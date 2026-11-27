@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SD2 to WAV Converter — Lucio Ardito Edition
+Comment=Bit-perfect Sound Designer II (.sd2) to WAV (.wav) converter
+Exec=sd2-to-wav-converter %F
+Terminal=false
+Categories=AudioVideo;Audio;AudioVideoEditing;
+StartupNotify=true
