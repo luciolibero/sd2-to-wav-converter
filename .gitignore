@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+._*
+
+# Build artifacts & temporary files (keep sources clean)
+build/
+DerivedData/
+*.o
+*.dSYM
+sd2wav
+SD2 to WAV Converter.app/
+dist/
+Esempi_SD2/

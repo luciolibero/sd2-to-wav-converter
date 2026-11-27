@@ -53,6 +53,12 @@ public struct L10n {
             : "About SD2 to WAV — Lucio Ardito"
     }
 
+    public var menuSupportKofi: String {
+        lang == .it
+            ? "Supporta su Ko-fi…"
+            : "Support on Ko-fi…"
+    }
+
     public var menuQuit: String {
         lang == .it
             ? "Esci da SD2 to WAV — Lucio Ardito"
@@ -81,8 +87,8 @@ public struct L10n {
 
     public var aboutCredits: String {
         lang == .it
-            ? "Ideato e personalizzato per Lucio Ardito\nConversione Bit-Perfect Sound Designer II (.sd2) → WAV (.wav)"
-            : "Created & customized for Lucio Ardito\nBit-Perfect Sound Designer II (.sd2) → WAV (.wav) Converter"
+            ? "Ideato e personalizzato per Lucio Ardito\nConversione Bit-Perfect Sound Designer II (.sd2) → WAV (.wav)\nSupporta il progetto su Ko-fi: https://ko-fi.com/lucio54341"
+            : "Created & customized for Lucio Ardito\nBit-Perfect Sound Designer II (.sd2) → WAV (.wav) Converter\nSupport the project on Ko-fi: https://ko-fi.com/lucio54341"
     }
 
     public var aboutCopyright: String {
@@ -254,6 +260,16 @@ public struct L10n {
         lang == .it
             ? "Realizzato per Lucio Ardito • Motore Audio PCM Lossless 1:1"
             : "Created for Lucio Ardito • 1:1 Lossless PCM Audio Engine"
+    }
+
+    public var kofiButtonTitle: String {
+        lang == .it ? "Supporta su Ko-fi" : "Support on Ko-fi"
+    }
+
+    public var kofiButtonHelp: String {
+        lang == .it
+            ? "Offrimi un caffè su Ko-fi (ko-fi.com/lucio54341)"
+            : "Buy me a coffee on Ko-fi (ko-fi.com/lucio54341)"
     }
 
     public func convertButtonTitle(count: Int) -> String {

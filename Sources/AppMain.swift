@@ -39,6 +39,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ])
     }
 
+    @objc func openKofiAction(_ sender: Any?) {
+        viewModel.openKofiDonationPage()
+    }
+
     @objc func openFilesAction(_ sender: Any?) {
         viewModel.selectFilesFromPanel()
     }
@@ -74,6 +78,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         aboutItem.target = self
         appMenu.addItem(aboutItem)
+
+        let kofiItem = NSMenuItem(
+            title: t.menuSupportKofi,
+            action: #selector(openKofiAction(_:)),
+            keyEquivalent: ""
+        )
+        kofiItem.target = self
+        appMenu.addItem(kofiItem)
+
         appMenu.addItem(NSMenuItem.separator())
         appMenu.addItem(
             withTitle: t.menuQuit,

@@ -1,0 +1,36 @@
+name: Build & Release macOS App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    name: Build SD2 to WAV Converter (.app)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile macOS App & Create Release ZIP
+        run: |
+          chmod +x ./build.sh
+          ./build.sh
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SD2-to-WAV-Converter-macOS
+          path: dist/SD2-to-WAV-Converter-macOS.zip
+
+      - name: Publish GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/SD2-to-WAV-Converter-macOS.zip
+          generate_release_notes: true

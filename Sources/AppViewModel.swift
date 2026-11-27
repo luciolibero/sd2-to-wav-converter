@@ -319,8 +319,14 @@ public final class AppViewModel: ObservableObject {
         }
     }
 
+    public static let kofiURL = URL(string: "https://ko-fi.com/lucio54341")!
+
     public func revealInFinder(url: URL) {
         NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+
+    public func openKofiDonationPage() {
+        NSWorkspace.shared.open(Self.kofiURL)
     }
 
     // MARK: - Esecuzione Conversione in Blocco

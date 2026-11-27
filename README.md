@@ -2,6 +2,8 @@
 
 **🇮🇹 Italiano** | **[🇬🇧 English below](#-english-documentation)**
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/lucio54341)
+
 Applicazione nativa per macOS (interfaccia grafica **SwiftUI** + strumento da riga di comando **CLI**) ideata per **Lucio Ardito** per convertire file audio **Sound Designer II (`.sd2`)** in formato **WAV (`.wav`)** mantenendo **esattamente le stesse caratteristiche dell'originale** (nessun ricampionamento, nessuna perdita di qualità, conversione bit-perfect 1:1).
 
 Supporta l'interfaccia e i menu sia in **Italiano 🇮🇹** che in **Inglese 🇬🇧**, commutabili in qualsiasi momento con un clic o dal menu `Lingua / Language`.
@@ -44,6 +46,12 @@ cd sd2-to-wav-converter
 open "SD2 to WAV Converter.app"
 ```
 
+## ☕ Supporta il Progetto
+
+Se quest'app ti è utile, puoi offrirmi un caffè su Ko-fi:
+
+[![Supporta su Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/lucio54341)
+
 ---
 
 # 🇬🇧 English Documentation
@@ -75,6 +83,12 @@ Includes instant **Italian 🇮🇹 / English 🇬🇧** language switching acro
 ./build.sh
 open "SD2 to WAV Converter.app"
 ```
+
+## ☕ Support the Project
+
+If you find this app helpful, consider buying me a coffee on Ko-fi:
+
+[![Support on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/lucio54341)
 
 ## 📄 License
 

@@ -5,6 +5,7 @@ public struct ContentView: View {
     @ObservedObject var viewModel: AppViewModel
     @ObservedObject var previewPlayer: AudioPreviewPlayer
     @State private var isDropTargeted: Bool = false
+    @State private var isHoveringKofi: Bool = false
 
     private let availableSampleRates = [22050, 32000, 44100, 48000, 88200, 96000, 176400, 192000]
     private let availableBytesPerSample = [
@@ -496,6 +497,42 @@ public struct ContentView: View {
             }
 
             Spacer()
+
+            Button(action: { viewModel.openKofiDonationPage() }) {
+                HStack(spacing: 6) {
+                    Image(systemName: "cup.and.saucer.fill")
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text(t.kofiButtonTitle)
+                        .font(.system(size: 12.5, weight: .semibold))
+                }
+                .foregroundColor(.white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(
+                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color(red: 1.0, green: 0.369, blue: 0.357),
+                                    Color(red: 0.94, green: 0.28, blue: 0.31)
+                                ],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                )
+                .opacity(isHoveringKofi ? 0.9 : 1.0)
+                .shadow(
+                    color: Color(red: 1.0, green: 0.369, blue: 0.357).opacity(isHoveringKofi ? 0.35 : 0.18),
+                    radius: 3,
+                    y: 1
+                )
+            }
+            .buttonStyle(.plain)
+            .onHover { hovering in
+                isHoveringKofi = hovering
+            }
+            .help(t.kofiButtonHelp)
 
             Button(action: { viewModel.convertAll() }) {
                 HStack(spacing: 8) {
