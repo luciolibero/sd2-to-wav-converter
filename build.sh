@@ -12,19 +12,33 @@ echo "🔨 Compilazione di SD2 to WAV Converter — CQLab (IT/EN)..."
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 cp "$PROJECT_DIR/Info.plist" "$CONTENTS_DIR/Info.plist"
 
-swiftc \
-    -O \
-    -framework SwiftUI \
-    -framework AppKit \
-    -framework AVFoundation \
-    -framework UniformTypeIdentifiers \
-    "$PROJECT_DIR/Sources/SD2Core.swift" \
-    "$PROJECT_DIR/Sources/Localization.swift" \
-    "$PROJECT_DIR/Sources/AudioPreviewPlayer.swift" \
-    "$PROJECT_DIR/Sources/AppViewModel.swift" \
-    "$PROJECT_DIR/Sources/ContentView.swift" \
-    "$PROJECT_DIR/Sources/AppMain.swift" \
-    -o "$MACOS_DIR/SD2ToWAVConverter"
+SWIFT_SOURCES=(
+    "$PROJECT_DIR/Sources/SD2Core.swift"
+    "$PROJECT_DIR/Sources/Localization.swift"
+    "$PROJECT_DIR/Sources/AudioPreviewPlayer.swift"
+    "$PROJECT_DIR/Sources/AppViewModel.swift"
+    "$PROJECT_DIR/Sources/ContentView.swift"
+    "$PROJECT_DIR/Sources/AppMain.swift"
+)
+
+COMMON_FLAGS=(
+    -O
+    -framework SwiftUI
+    -framework AppKit
+    -framework AVFoundation
+    -framework UniformTypeIdentifiers
+)
+
+swiftc -target arm64-apple-macos13.0 "${COMMON_FLAGS[@]}" "${SWIFT_SOURCES[@]}" -o "$MACOS_DIR/SD2ToWAVConverter-arm64"
+swiftc -target x86_64-apple-macos13.0 "${COMMON_FLAGS[@]}" "${SWIFT_SOURCES[@]}" -o "$MACOS_DIR/SD2ToWAVConverter-x86_64"
+lipo -create -output "$MACOS_DIR/SD2ToWAVConverter" \
+    "$MACOS_DIR/SD2ToWAVConverter-arm64" \
+    "$MACOS_DIR/SD2ToWAVConverter-x86_64"
+rm -f "$MACOS_DIR/SD2ToWAVConverter-arm64" "$MACOS_DIR/SD2ToWAVConverter-x86_64"
+
+codesign --force --deep --sign - "$APP_BUNDLE"
+codesign --verify --deep --strict "$APP_BUNDLE"
+file "$MACOS_DIR/SD2ToWAVConverter"
 
 ln -sf "$MACOS_DIR/SD2ToWAVConverter" "$PROJECT_DIR/sd2wav"
 
