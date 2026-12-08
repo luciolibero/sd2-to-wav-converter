@@ -90,7 +90,7 @@ public struct ContentView: View {
                     Text(t.headerTitle)
                         .font(.system(size: 16.5, weight: .bold))
 
-                    Text("Lucio Ardito Edition")
+                    Text("CQLab Edition")
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundColor(.white)
                         .padding(.horizontal, 8)

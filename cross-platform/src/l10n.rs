@@ -34,7 +34,7 @@ impl L10n {
     }
 
     pub fn window_title(&self) -> &'static str {
-        "SD2 to WAV Converter — Lucio Ardito Edition"
+        "SD2 to WAV Converter — CQLab"
     }
 
     pub fn header_title(&self) -> &'static str {
@@ -268,9 +268,9 @@ impl L10n {
 
     pub fn footer_signature(&self) -> &'static str {
         if self.is_it() {
-            "Realizzato per Lucio Ardito • Motore Audio PCM Lossless 1:1"
+            "Realizzato da CQLab • Motore Audio PCM Lossless 1:1"
         } else {
-            "Created for Lucio Ardito • 1:1 Lossless PCM Audio Engine"
+            "Built by CQLab • 1:1 Lossless PCM Audio Engine"
         }
     }
 
@@ -284,9 +284,9 @@ impl L10n {
 
     pub fn kofi_button_help(&self) -> &'static str {
         if self.is_it() {
-            "Offrimi un caffè su Ko-fi (ko-fi.com/lucio54341)"
+            "Supporta CQLab su Ko-fi (ko-fi.com/lucio54341)"
         } else {
-            "Buy me a coffee on Ko-fi (ko-fi.com/lucio54341)"
+            "Support CQLab on Ko-fi (ko-fi.com/lucio54341)"
         }
     }
 

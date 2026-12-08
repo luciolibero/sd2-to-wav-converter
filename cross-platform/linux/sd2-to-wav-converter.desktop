@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=SD2 to WAV Converter — Lucio Ardito Edition
+Name=SD2 to WAV Converter — CQLab
 Comment=Bit-perfect Sound Designer II (.sd2) to WAV (.wav) converter
 Exec=sd2-to-wav-converter %F
 Terminal=false

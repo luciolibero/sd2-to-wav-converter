@@ -1,10 +1,10 @@
-# SD2 to WAV Converter — Lucio Ardito Edition 🎛️
+# SD2 to WAV Converter — CQLab 🎛️
 
 **🇮🇹 Italiano** | **[🇬🇧 English below](#-english-documentation)**
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/lucio54341)
 
-Applicazione nativa per **macOS**, **Windows** e **Linux** (interfaccia grafica Drag & Drop + strumento da riga di comando **CLI**) ideata per **Lucio Ardito** per convertire file audio **Sound Designer II (`.sd2`)** in formato **WAV (`.wav`)** mantenendo **esattamente le stesse caratteristiche dell'originale** (nessun ricampionamento, nessuna perdita di qualità, conversione bit-perfect 1:1).
+Applicazione nativa per **macOS**, **Windows** e **Linux** (interfaccia grafica Drag & Drop + strumento da riga di comando **CLI**) ideata da **CQLab** per convertire file audio **Sound Designer II (`.sd2`)** in formato **WAV (`.wav`)** mantenendo **esattamente le stesse caratteristiche dell'originale** (nessun ricampionamento, nessuna perdita di qualità, conversione bit-perfect 1:1).
 
 Supporta l'interfaccia sia in **Italiano 🇮🇹** che in **Inglese 🇬🇧**, commutabili in qualsiasi momento con un clic.
 
@@ -73,7 +73,7 @@ Se quest'app ti è utile, puoi offrirmi un caffè su Ko-fi:
 
 # 🇬🇧 English Documentation
 
-A native cross-platform application for **macOS** (SwiftUI), **Windows**, and **Linux** (Rust native Drag & Drop GUI + **CLI** tool) created for **Lucio Ardito** to convert legacy **Sound Designer II (`.sd2`)** audio files into standard **WAV (`.wav`)** files while preserving **100% of the original audio characteristics** (zero resampling, zero quality loss, 1:1 bit-perfect PCM conversion).
+A native cross-platform application for **macOS** (SwiftUI), **Windows**, and **Linux** (Rust native Drag & Drop GUI + **CLI** tool) created by **CQLab** to convert legacy **Sound Designer II (`.sd2`)** audio files into standard **WAV (`.wav`)** files while preserving **100% of the original audio characteristics** (zero resampling, zero quality loss, 1:1 bit-perfect PCM conversion).
 
 Includes instant **Italian 🇮🇹 / English 🇬🇧** language switching.
 
@@ -116,10 +116,10 @@ cargo build --release --manifest-path cross-platform/Cargo.toml
 
 ## ☕ Support the Project
 
-If you find this app helpful, consider buying me a coffee on Ko-fi:
+If you find this app helpful, consider supporting **CQLab** on Ko-fi:
 
 [![Support on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/lucio54341)
 
 ## 📄 License
 
-MIT License — Copyright © 2026 **Lucio Ardito**.
+MIT License — Copyright © 2026 **CQLab**.

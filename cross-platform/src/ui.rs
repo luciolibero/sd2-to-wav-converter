@@ -125,7 +125,7 @@ impl eframe::App for SD2GuiApp {
                                 .inner_margin(egui::Margin::symmetric(8.0, 2.0))
                                 .show(ui, |ui| {
                                     ui.label(
-                                        RichText::new("Lucio Ardito Edition")
+                                        RichText::new("CQLab Edition")
                                             .size(11.0)
                                             .strong()
                                             .color(Color32::WHITE),

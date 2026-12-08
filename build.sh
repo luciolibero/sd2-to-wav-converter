@@ -7,7 +7,7 @@ CONTENTS_DIR="$APP_BUNDLE/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 RESOURCES_DIR="$CONTENTS_DIR/Resources"
 
-echo "🔨 Compilazione di SD2 to WAV Converter (Lucio Ardito Edition - IT/EN)..."
+echo "🔨 Compilazione di SD2 to WAV Converter — CQLab (IT/EN)..."
 
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 cp "$PROJECT_DIR/Info.plist" "$CONTENTS_DIR/Info.plist"

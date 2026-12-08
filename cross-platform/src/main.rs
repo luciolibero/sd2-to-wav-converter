@@ -26,7 +26,7 @@ fn main() {
 
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("SD2 to WAV Converter — Lucio Ardito Edition")
+            .with_title("SD2 to WAV Converter — CQLab")
             .with_inner_size([980.0, 620.0])
             .with_min_inner_size([920.0, 560.0])
             .with_drag_and_drop(true),
@@ -34,7 +34,7 @@ fn main() {
     };
 
     if let Err(err) = eframe::run_native(
-        "SD2 to WAV Converter — Lucio Ardito Edition",
+        "SD2 to WAV Converter — CQLab",
         native_options,
         Box::new(|cc| Ok(Box::new(SD2GuiApp::new(cc, initial_paths)))),
     ) {

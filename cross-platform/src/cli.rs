@@ -10,7 +10,7 @@ use walkdir::WalkDir;
 pub fn print_cli_usage() {
     println!(
         "\
-SD2 to WAV Converter — Lucio Ardito Edition (Windows / Linux / macOS | IT / EN)
+SD2 to WAV Converter — CQLab (Windows / Linux / macOS | IT / EN)
 Converte file Sound Designer II (.sd2) in WAV preservando le identiche caratteristiche dell'originale.
 Converts Sound Designer II (.sd2) files to WAV preserving the exact original characteristics.
 

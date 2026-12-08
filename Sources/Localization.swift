@@ -43,14 +43,14 @@ public struct L10n {
 
     public var windowTitle: String {
         lang == .it
-            ? "SD2 to WAV Converter — Lucio Ardito Edition"
-            : "SD2 to WAV Converter — Lucio Ardito Edition"
+            ? "SD2 to WAV Converter — CQLab"
+            : "SD2 to WAV Converter — CQLab"
     }
 
     public var menuAbout: String {
         lang == .it
-            ? "Informazioni su SD2 to WAV — Lucio Ardito"
-            : "About SD2 to WAV — Lucio Ardito"
+            ? "Informazioni su SD2 to WAV — CQLab"
+            : "About SD2 to WAV — CQLab"
     }
 
     public var menuSupportKofi: String {
@@ -61,8 +61,8 @@ public struct L10n {
 
     public var menuQuit: String {
         lang == .it
-            ? "Esci da SD2 to WAV — Lucio Ardito"
-            : "Quit SD2 to WAV — Lucio Ardito"
+            ? "Esci da SD2 to WAV — CQLab"
+            : "Quit SD2 to WAV — CQLab"
     }
 
     public var menuFile: String {
@@ -87,14 +87,14 @@ public struct L10n {
 
     public var aboutCredits: String {
         lang == .it
-            ? "Ideato e personalizzato per Lucio Ardito\nConversione Bit-Perfect Sound Designer II (.sd2) → WAV (.wav)\nSupporta il progetto su Ko-fi: https://ko-fi.com/lucio54341"
-            : "Created & customized for Lucio Ardito\nBit-Perfect Sound Designer II (.sd2) → WAV (.wav) Converter\nSupport the project on Ko-fi: https://ko-fi.com/lucio54341"
+            ? "Ideato e realizzato da CQLab\nConversione Bit-Perfect Sound Designer II (.sd2) → WAV (.wav)\nSupporta il progetto su Ko-fi: https://ko-fi.com/lucio54341"
+            : "Created & built by CQLab\nBit-Perfect Sound Designer II (.sd2) → WAV (.wav) Converter\nSupport the project on Ko-fi: https://ko-fi.com/lucio54341"
     }
 
     public var aboutCopyright: String {
         lang == .it
-            ? "© Lucio Ardito. Tutti i diritti riservati."
-            : "© Lucio Ardito. All rights reserved."
+            ? "© 2026 CQLab. Tutti i diritti riservati."
+            : "© 2026 CQLab. All rights reserved."
     }
 
     // MARK: - Header Principale
@@ -258,8 +258,8 @@ public struct L10n {
 
     public var footerSignature: String {
         lang == .it
-            ? "Realizzato per Lucio Ardito • Motore Audio PCM Lossless 1:1"
-            : "Created for Lucio Ardito • 1:1 Lossless PCM Audio Engine"
+            ? "Realizzato da CQLab • Motore Audio PCM Lossless 1:1"
+            : "Built by CQLab • 1:1 Lossless PCM Audio Engine"
     }
 
     public var kofiButtonTitle: String {
@@ -268,8 +268,8 @@ public struct L10n {
 
     public var kofiButtonHelp: String {
         lang == .it
-            ? "Offrimi un caffè su Ko-fi (ko-fi.com/lucio54341)"
-            : "Buy me a coffee on Ko-fi (ko-fi.com/lucio54341)"
+            ? "Supporta CQLab su Ko-fi (ko-fi.com/lucio54341)"
+            : "Support CQLab on Ko-fi (ko-fi.com/lucio54341)"
     }
 
     public func convertButtonTitle(count: Int) -> String {

@@ -1,9 +1,9 @@
 [package]
 name = "sd2-to-wav-converter"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2021"
-authors = ["Lucio Ardito"]
-description = "Bit-perfect Sound Designer II (.sd2) to WAV (.wav) converter — Lucio Ardito Edition (Windows, Linux, macOS)"
+authors = ["CQLab"]
+description = "Bit-perfect Sound Designer II (.sd2) to WAV (.wav) converter by CQLab (Windows, Linux, macOS)"
 license = "MIT"
 repository = "https://github.com/luciolibero/sd2-to-wav-converter"
 

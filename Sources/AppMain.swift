@@ -32,8 +32,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ]
         )
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationName: "SD2 to WAV — Lucio Ardito",
-            .applicationVersion: "1.1 (Bilingual Studio Edition)",
+            .applicationName: "SD2 to WAV — CQLab",
+            .applicationVersion: "1.2.1 (CQLab Studio Edition)",
             .credits: credits,
             NSApplication.AboutPanelOptionKey(rawValue: "Copyright"): t.aboutCopyright
         ])
@@ -197,7 +197,7 @@ struct SD2ToWAVApp {
             defer: false
         )
         window.center()
-        window.title = "SD2 to WAV Converter — Lucio Ardito Edition"
+        window.title = "SD2 to WAV Converter — CQLab"
         window.contentView = NSHostingView(rootView: contentView)
         window.makeKeyAndOrderFront(nil)
 
@@ -208,7 +208,7 @@ struct SD2ToWAVApp {
 
     private static func printCLIUsage() {
         print("""
-        SD2 to WAV Converter — Lucio Ardito Edition (macOS GUI + CLI | IT / EN)
+        SD2 to WAV Converter — CQLab (macOS GUI + CLI | IT / EN)
         Converte file Sound Designer II (.sd2) in WAV preservando le identiche caratteristiche dell'originale.
         Converts Sound Designer II (.sd2) files to WAV preserving the exact original characteristics.
 
