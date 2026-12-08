@@ -11,8 +11,8 @@ permissions:
 
 jobs:
   build-macos:
-    name: Build macOS (.app)
-    runs-on: macos-latest
+    name: Build macOS (.app Universal)
+    runs-on: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
