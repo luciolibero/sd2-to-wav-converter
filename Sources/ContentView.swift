@@ -145,7 +145,7 @@ public struct ContentView: View {
 
     private var optionsToolbar: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 20) {
+            HStack(spacing: 16) {
                 Toggle(t.mergeSplitStereoToggle, isOn: $viewModel.mergeSplitStereo)
                     .toggleStyle(.checkbox)
                     .font(.system(size: 12.5, weight: .medium))
@@ -153,6 +153,20 @@ public struct ContentView: View {
                 Toggle(t.preserveTimestampsToggle, isOn: $viewModel.preserveTimestamps)
                     .toggleStyle(.checkbox)
                     .font(.system(size: 12.5))
+
+                HStack(spacing: 6) {
+                    Text(t.dawMetadataLabel)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(.secondary)
+
+                    Picker("", selection: $viewModel.metadataMode) {
+                        Text(t.metadataModeAuto).tag(WAVMetadataMode.auto)
+                        Text(t.metadataModeForceBwf).tag(WAVMetadataMode.forceBwf)
+                        Text(t.metadataModeOff).tag(WAVMetadataMode.off)
+                    }
+                    .labelsHidden()
+                    .frame(width: 165)
+                }
 
                 Spacer()
 
@@ -167,7 +181,7 @@ public struct ContentView: View {
                         Text(t.customFolderOption).tag(true)
                     }
                     .labelsHidden()
-                    .frame(width: 210)
+                    .frame(width: 195)
 
                     if viewModel.useCustomOutputDirectory {
                         Button(action: { viewModel.selectCustomOutputDirectory() }) {
@@ -296,6 +310,10 @@ public struct ContentView: View {
 
             // Nome file sorgente, destinazione e badge metadati
             VStack(alignment: .leading, spacing: 4) {
+                let rich = job.effectiveRichMetadata
+                let sr = job.primaryInfo.format.sampleRate
+                let tooltip = buildDAWMetadataTooltip(meta: rich, sampleRate: sr)
+
                 HStack(spacing: 6) {
                     Text(job.displayName)
                         .font(.system(size: 13.5, weight: .semibold))
@@ -306,6 +324,31 @@ public struct ContentView: View {
                     }
 
                     metadataBadge(for: job.primaryInfo.metadataSource)
+
+                    if let tr = rich.effectiveTimeReference {
+                        badgeView(text: "BWF \(formatSamplesAsTimecode(tr, sampleRate: sr))", color: .blue)
+                            .help(tooltip)
+                    }
+                    if let (lTS, rTS) = rich.splitTimestampMismatch {
+                        let warn = t.splitTCMismatchWarning(
+                            leftTC: formatSamplesAsTimecode(lTS, sampleRate: sr),
+                            rightTC: formatSamplesAsTimecode(rTS, sampleRate: sr)
+                        )
+                        badgeView(text: "⚠ L/R TC", color: .orange)
+                            .help(warn)
+                    }
+                    if !rich.regions.isEmpty {
+                        badgeView(text: t.regionsBadge(rich.regions.count), color: .indigo)
+                            .help(tooltip)
+                    }
+                    if !rich.markers.isEmpty {
+                        badgeView(text: t.markersBadge(rich.markers.count), color: .teal)
+                            .help(tooltip)
+                    }
+                    if !rich.loops.isEmpty {
+                        badgeView(text: t.loopsBadge(rich.loops.count), color: .orange)
+                            .help(tooltip)
+                    }
                 }
 
                 HStack(spacing: 8) {
@@ -439,6 +482,54 @@ public struct ContentView: View {
             .padding(.vertical, 2)
             .background(color.opacity(0.14))
             .cornerRadius(4)
+    }
+
+    private func buildDAWMetadataTooltip(meta: SD2RichMetadata, sampleRate: Int) -> String {
+        var lines: [String] = []
+        if let tr = meta.effectiveTimeReference {
+            lines.append("BWF TimeReference: \(formatSamplesAsTimecode(tr, sampleRate: sampleRate)) (\(tr) samples)")
+        }
+        if let (lTS, rTS) = meta.splitTimestampMismatch {
+            lines.append(
+                t.splitTCMismatchWarning(
+                    leftTC: formatSamplesAsTimecode(lTS, sampleRate: sampleRate),
+                    rightTC: formatSamplesAsTimecode(rTS, sampleRate: sampleRate)
+                )
+            )
+        }
+        if let comment = meta.comment {
+            lines.append("Comment: \(comment)")
+        }
+        if !meta.regions.isEmpty {
+            lines.append("\(t.regionsBadge(meta.regions.count)):")
+            for r in meta.regions.prefix(12) {
+                let name = r.name.isEmpty ? "(unnamed)" : r.name
+                let start = formatSamplesAsTimecode(UInt64(r.startFrame), sampleRate: sampleRate)
+                let stop = formatSamplesAsTimecode(UInt64(r.stopFrame), sampleRate: sampleRate)
+                lines.append("  • \(name) (\(start) → \(stop))")
+            }
+            if meta.regions.count > 12 {
+                lines.append("  … +\(meta.regions.count - 12)")
+            }
+        }
+        if !meta.markers.isEmpty {
+            lines.append("\(t.markersBadge(meta.markers.count)):")
+            for m in meta.markers.prefix(12) {
+                let pos = formatSamplesAsTimecode(UInt64(m.position), sampleRate: sampleRate)
+                lines.append("  • \(m.name) @ \(pos)")
+            }
+            if meta.markers.count > 12 {
+                lines.append("  … +\(meta.markers.count - 12)")
+            }
+        }
+        if !meta.loops.isEmpty {
+            lines.append("\(t.loopsBadge(meta.loops.count)):")
+            for l in meta.loops.prefix(8) {
+                let kind = (l.loopType == .forward) ? "Forward" : "Ping-Pong"
+                lines.append("  • #\(l.index) \(kind): \(l.startFrame) → \(l.endFrame)")
+            }
+        }
+        return lines.joined(separator: "\n")
     }
 
     @ViewBuilder

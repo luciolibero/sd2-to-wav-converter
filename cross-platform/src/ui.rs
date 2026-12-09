@@ -1,4 +1,6 @@
-use crate::core::SD2MetadataSource;
+use crate::core::{
+    format_samples_as_timecode, SD2LoopType, SD2MetadataSource, SD2RichMetadata, WAVMetadataMode,
+};
 use crate::l10n::{AppLanguage, KOFI_URL};
 use crate::model::{reveal_in_file_manager, AppState, ConversionJobItem, ConversionJobStatus};
 use crate::preview::AudioPreviewPlayer;
@@ -201,6 +203,34 @@ impl eframe::App for SD2GuiApp {
                         &mut self.state.preserve_timestamps,
                         t.preserve_timestamps_toggle(),
                     );
+
+                    ui.add_space(12.0);
+                    ui.label(RichText::new(t.daw_metadata_label()).weak().size(12.0));
+                    let mode_label = match self.state.metadata_mode {
+                        WAVMetadataMode::Auto => t.metadata_mode_auto(),
+                        WAVMetadataMode::ForceBwf => t.metadata_mode_force_bwf(),
+                        WAVMetadataMode::Off => t.metadata_mode_off(),
+                    };
+                    egui::ComboBox::from_id_salt("daw_metadata_mode_combo")
+                        .width(155.0)
+                        .selected_text(mode_label)
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(
+                                &mut self.state.metadata_mode,
+                                WAVMetadataMode::Auto,
+                                t.metadata_mode_auto(),
+                            );
+                            ui.selectable_value(
+                                &mut self.state.metadata_mode,
+                                WAVMetadataMode::ForceBwf,
+                                t.metadata_mode_force_bwf(),
+                            );
+                            ui.selectable_value(
+                                &mut self.state.metadata_mode,
+                                WAVMetadataMode::Off,
+                                t.metadata_mode_off(),
+                            );
+                        });
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if self.state.use_custom_output_directory {
@@ -540,6 +570,57 @@ impl SD2GuiApp {
                                             t,
                                         );
                                         render_badge(ui, badge_txt, badge_col);
+
+                                        let rich = job.effective_rich_metadata();
+                                        let sr = job.primary_info.format.sample_rate;
+                                        if rich.has_any_daw_metadata() || rich.split_timestamp_mismatch.is_some() {
+                                            let tooltip = build_daw_metadata_tooltip(&rich, sr, t);
+                                            if let Some(tr) = rich.effective_time_reference() {
+                                                let tc = format_samples_as_timecode(tr, sr);
+                                                render_badge_with_tooltip(
+                                                    ui,
+                                                    &format!("BWF {}", tc),
+                                                    Color32::from_rgb(41, 128, 185),
+                                                    &tooltip,
+                                                );
+                                            }
+                                            if let Some((l_ts, r_ts)) = rich.split_timestamp_mismatch {
+                                                let warn = t.split_tc_mismatch_warning(
+                                                    &format_samples_as_timecode(l_ts, sr),
+                                                    &format_samples_as_timecode(r_ts, sr),
+                                                );
+                                                render_badge_with_tooltip(
+                                                    ui,
+                                                    "⚠ L/R TC",
+                                                    Color32::from_rgb(230, 126, 34),
+                                                    &warn,
+                                                );
+                                            }
+                                            if !rich.regions.is_empty() {
+                                                render_badge_with_tooltip(
+                                                    ui,
+                                                    &t.regions_badge(rich.regions.len()),
+                                                    Color32::from_rgb(142, 68, 173),
+                                                    &tooltip,
+                                                );
+                                            }
+                                            if !rich.markers.is_empty() {
+                                                render_badge_with_tooltip(
+                                                    ui,
+                                                    &t.markers_badge(rich.markers.len()),
+                                                    Color32::from_rgb(22, 160, 133),
+                                                    &tooltip,
+                                                );
+                                            }
+                                            if !rich.loops.is_empty() {
+                                                render_badge_with_tooltip(
+                                                    ui,
+                                                    &t.loops_badge(rich.loops.len()),
+                                                    Color32::from_rgb(211, 84, 0),
+                                                    &tooltip,
+                                                );
+                                            }
+                                        }
                                     });
 
                                     ui.horizontal(|ui| {
@@ -722,6 +803,84 @@ fn render_badge(ui: &mut egui::Ui, text: &str, color: Color32) {
         .show(ui, |ui| {
             ui.label(RichText::new(text).size(10.5).strong().color(color));
         });
+}
+
+fn render_badge_with_tooltip(ui: &mut egui::Ui, text: &str, color: Color32, tooltip: &str) {
+    let bg = Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), 38);
+    let resp = egui::Frame::none()
+        .fill(bg)
+        .rounding(Rounding::same(4.0))
+        .inner_margin(egui::Margin::symmetric(6.0, 1.5))
+        .show(ui, |ui| {
+            ui.label(RichText::new(text).size(10.5).strong().color(color));
+        })
+        .response;
+    resp.on_hover_text(tooltip);
+}
+
+fn build_daw_metadata_tooltip(
+    meta: &SD2RichMetadata,
+    sample_rate: u32,
+    t: crate::l10n::L10n,
+) -> String {
+    let mut lines: Vec<String> = Vec::new();
+    if let Some(tr) = meta.effective_time_reference() {
+        lines.push(format!(
+            "BWF TimeReference: {} ({} samples)",
+            format_samples_as_timecode(tr, sample_rate),
+            tr
+        ));
+    }
+    if let Some((l_ts, r_ts)) = meta.split_timestamp_mismatch {
+        lines.push(t.split_tc_mismatch_warning(
+            &format_samples_as_timecode(l_ts, sample_rate),
+            &format_samples_as_timecode(r_ts, sample_rate),
+        ));
+    }
+    if let Some(comment) = &meta.comment {
+        lines.push(format!("Comment: {}", comment));
+    }
+    if !meta.regions.is_empty() {
+        lines.push(format!("{}:", t.regions_badge(meta.regions.len())));
+        for r in meta.regions.iter().take(12) {
+            lines.push(format!(
+                "  • {} ({} → {})",
+                if r.name.is_empty() { "(unnamed)" } else { &r.name },
+                format_samples_as_timecode(r.start_frame as u64, sample_rate),
+                format_samples_as_timecode(r.stop_frame as u64, sample_rate),
+            ));
+        }
+        if meta.regions.len() > 12 {
+            lines.push(format!("  … +{}", meta.regions.len() - 12));
+        }
+    }
+    if !meta.markers.is_empty() {
+        lines.push(format!("{}:", t.markers_badge(meta.markers.len())));
+        for m in meta.markers.iter().take(12) {
+            lines.push(format!(
+                "  • {} @ {}",
+                m.name,
+                format_samples_as_timecode(m.position as u64, sample_rate),
+            ));
+        }
+        if meta.markers.len() > 12 {
+            lines.push(format!("  … +{}", meta.markers.len() - 12));
+        }
+    }
+    if !meta.loops.is_empty() {
+        lines.push(format!("{}:", t.loops_badge(meta.loops.len())));
+        for l in meta.loops.iter().take(8) {
+            let kind = match l.loop_type {
+                SD2LoopType::Forward => "Forward",
+                SD2LoopType::Alternating => "Ping-Pong",
+            };
+            lines.push(format!(
+                "  • #{} {}: {} → {}",
+                l.index, kind, l.start_frame, l.end_frame
+            ));
+        }
+    }
+    lines.join("\n")
 }
 
 fn metadata_badge_style(
