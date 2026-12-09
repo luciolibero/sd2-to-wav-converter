@@ -62,6 +62,16 @@ public struct ConversionJobItem: Identifiable, Sendable {
     public var effectiveOutputChannels: Int {
         isSplitStereoPair ? 2 : primaryInfo.format.channels
     }
+
+    public var effectiveRichMetadata: SD2RichMetadata {
+        if let right = rightPartnerInfo {
+            return SD2RichMetadata.mergeSplitStereo(
+                left: primaryInfo.richMetadata,
+                right: right.richMetadata
+            )
+        }
+        return primaryInfo.richMetadata
+    }
 }
 
 @MainActor
@@ -90,6 +100,7 @@ public final class AppViewModel: ObservableObject {
         }
     }
     @Published public var preserveTimestamps: Bool = true
+    @Published public var metadataMode: WAVMetadataMode = .auto
     @Published public var useCustomOutputDirectory: Bool = false
     @Published public var customOutputDirectory: URL? = nil
     @Published public var defaultFallbackSampleRate: Int = 44100
@@ -341,6 +352,7 @@ public final class AppViewModel: ObservableObject {
         let useCustomDir = useCustomOutputDirectory
         let customDir = customOutputDirectory
         let keepDates = preserveTimestamps
+        let mode = metadataMode
 
         Task {
             var successCount = 0
@@ -374,13 +386,15 @@ public final class AppViewModel: ObservableObject {
                                 leftInfo: job.primaryInfo,
                                 rightInfo: rightPartner,
                                 outputURL: outURL,
-                                preserveTimestamps: keepDates
+                                preserveTimestamps: keepDates,
+                                metadataMode: mode
                             )
                         } else {
                             try SD2ToWAVConverter.convertSingleFile(
                                 info: job.primaryInfo,
                                 outputURL: outURL,
-                                preserveTimestamps: keepDates
+                                preserveTimestamps: keepDates,
+                                metadataMode: mode
                             )
                         }
                     }.value

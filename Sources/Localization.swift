@@ -133,6 +133,54 @@ public struct L10n {
             : "Preserve original creation/modification dates"
     }
 
+    public var dawMetadataLabel: String {
+        lang == .it ? "Metadati DAW:" : "DAW Metadata:"
+    }
+
+    public var metadataModeAuto: String {
+        lang == .it ? "Auto (BWF + Marker)" : "Auto (BWF + Markers)"
+    }
+
+    public var metadataModeForceBwf: String {
+        lang == .it ? "Sempre BWF (bext)" : "Always BWF (bext)"
+    }
+
+    public var metadataModeOff: String {
+        lang == .it ? "Disattivo (Solo PCM)" : "Off (PCM Only)"
+    }
+
+    public func regionsBadge(_ count: Int) -> String {
+        if lang == .it {
+            return count == 1 ? "1 Regione" : "\(count) Regioni"
+        } else {
+            return count == 1 ? "1 Region" : "\(count) Regions"
+        }
+    }
+
+    public func markersBadge(_ count: Int) -> String {
+        if lang == .it {
+            return "\(count) Marker"
+        } else {
+            return count == 1 ? "1 Marker" : "\(count) Markers"
+        }
+    }
+
+    public func loopsBadge(_ count: Int) -> String {
+        if lang == .it {
+            return "\(count) Loop"
+        } else {
+            return count == 1 ? "1 Loop" : "\(count) Loops"
+        }
+    }
+
+    public func splitTCMismatchWarning(leftTC: String, rightTC: String) -> String {
+        if lang == .it {
+            return "Attenzione: timestamp BWF diverso tra L (\(leftTC)) e R (\(rightTC)) — usato L"
+        } else {
+            return "Warning: BWF timestamp differs between L (\(leftTC)) and R (\(rightTC)) — using L"
+        }
+    }
+
     public var wavDestinationLabel: String {
         lang == .it ? "Destinazione WAV:" : "WAV Destination:"
     }

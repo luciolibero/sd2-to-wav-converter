@@ -1,6 +1,6 @@
 use crate::core::{
-    SD2FileInfo, SD2MetadataSource, SD2Parser, SD2ToWAVConverter, SplitChannelRole,
-    SplitStereoDetector,
+    SD2FileInfo, SD2MetadataSource, SD2Parser, SD2RichMetadata, SD2ToWAVConverter,
+    SplitChannelRole, SplitStereoDetector, WAVMetadataMode,
 };
 use crate::l10n::{AppLanguage, L10n};
 use std::collections::{HashMap, HashSet};
@@ -29,6 +29,17 @@ pub struct ConversionJobItem {
 impl ConversionJobItem {
     pub fn is_split_stereo_pair(&self) -> bool {
         self.right_partner_info.is_some()
+    }
+
+    pub fn effective_rich_metadata(&self) -> SD2RichMetadata {
+        if let Some(right) = &self.right_partner_info {
+            SD2RichMetadata::merge_split_stereo(
+                &self.primary_info.rich_metadata,
+                &right.rich_metadata,
+            )
+        } else {
+            self.primary_info.rich_metadata.clone()
+        }
     }
 
     pub fn display_name(&self) -> String {
@@ -99,6 +110,7 @@ pub struct AppState {
     pub jobs: Vec<ConversionJobItem>,
     pub merge_split_stereo: bool,
     pub preserve_timestamps: bool,
+    pub metadata_mode: WAVMetadataMode,
     pub use_custom_output_directory: bool,
     pub custom_output_directory: Option<PathBuf>,
     pub default_fallback_sample_rate: u32,
@@ -123,6 +135,7 @@ impl AppState {
             jobs: Vec::new(),
             merge_split_stereo: true,
             preserve_timestamps: true,
+            metadata_mode: WAVMetadataMode::Auto,
             use_custom_output_directory: false,
             custom_output_directory: None,
             default_fallback_sample_rate: 44100,
@@ -406,6 +419,7 @@ impl AppState {
         let use_custom = self.use_custom_output_directory;
         let custom_dir = self.custom_output_directory.clone();
         let keep_dates = self.preserve_timestamps;
+        let meta_mode = self.metadata_mode;
 
         let (tx, rx) = mpsc::channel::<BatchEvent>();
         self.batch_rx = Some(rx);
@@ -446,6 +460,7 @@ impl AppState {
                         right,
                         &out_path,
                         keep_dates,
+                        meta_mode,
                         |_| {},
                     )
                 } else {
@@ -453,6 +468,7 @@ impl AppState {
                         &job.primary_info,
                         &out_path,
                         keep_dates,
+                        meta_mode,
                         |_| {},
                     )
                 };

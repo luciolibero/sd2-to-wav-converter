@@ -89,6 +89,86 @@ impl L10n {
         }
     }
 
+    pub fn daw_metadata_label(&self) -> &'static str {
+        if self.is_it() {
+            "Metadati DAW:"
+        } else {
+            "DAW Metadata:"
+        }
+    }
+
+    pub fn metadata_mode_auto(&self) -> &'static str {
+        if self.is_it() {
+            "Auto (BWF + Marker)"
+        } else {
+            "Auto (BWF + Markers)"
+        }
+    }
+
+    pub fn metadata_mode_force_bwf(&self) -> &'static str {
+        if self.is_it() {
+            "Sempre BWF (bext)"
+        } else {
+            "Always BWF (bext)"
+        }
+    }
+
+    pub fn metadata_mode_off(&self) -> &'static str {
+        if self.is_it() {
+            "Disattivo (Solo PCM)"
+        } else {
+            "Off (PCM Only)"
+        }
+    }
+
+    pub fn regions_badge(&self, count: usize) -> String {
+        if self.is_it() {
+            if count == 1 {
+                "1 Regione".to_string()
+            } else {
+                format!("{} Regioni", count)
+            }
+        } else if count == 1 {
+            "1 Region".to_string()
+        } else {
+            format!("{} Regions", count)
+        }
+    }
+
+    pub fn markers_badge(&self, count: usize) -> String {
+        if self.is_it() {
+            format!("{} Marker", count)
+        } else if count == 1 {
+            "1 Marker".to_string()
+        } else {
+            format!("{} Markers", count)
+        }
+    }
+
+    pub fn loops_badge(&self, count: usize) -> String {
+        if self.is_it() {
+            format!("{} Loop", count)
+        } else if count == 1 {
+            "1 Loop".to_string()
+        } else {
+            format!("{} Loops", count)
+        }
+    }
+
+    pub fn split_tc_mismatch_warning(&self, left_tc: &str, right_tc: &str) -> String {
+        if self.is_it() {
+            format!(
+                "Attenzione: timestamp BWF diverso tra L ({}) e R ({}) — usato L",
+                left_tc, right_tc
+            )
+        } else {
+            format!(
+                "Warning: BWF timestamp differs between L ({}) and R ({}) — using L",
+                left_tc, right_tc
+            )
+        }
+    }
+
     pub fn wav_destination_label(&self) -> &'static str {
         if self.is_it() {
             "Destinazione WAV:"
